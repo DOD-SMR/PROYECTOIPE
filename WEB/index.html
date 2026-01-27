@@ -16,10 +16,15 @@
     <div class="page-bg" aria-hidden="true"></div>
     <header class="site-header">
       <nav class="nav">
-        <div class="brand">
-          <span class="brand-dot"></span>
+        <a href="index.html" class="brand">
+          <img src="logoIPE.png" alt="Assertive Labs" class="brand-logo" />
           Assertive Labs
-        </div>
+        </a>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <div class="nav-links">
           <a href="servicios.html">Servicios</a>
           <a href="metodo.html">Método</a>
@@ -147,12 +152,44 @@
     </section>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="brand-dot"></span>
-        Assertive Labs
+      <div class="footer-content">
+        <div class="footer-main">
+          <a href="index.html" class="footer-brand">
+            <img src="logoIPE.png" alt="Assertive Labs" class="brand-logo" />
+            Assertive Labs
+          </a>
+          <p class="footer-location">Granada · España</p>
+        </div>
+        <div class="footer-links">
+          <a href="servicios.html">Servicios</a>
+          <a href="metodo.html">Método</a>
+          <a href="casos.html">Casos</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
       </div>
-      <p>Granada · España</p>
-      <small>© 2024 Assertive Labs. Confianza operativa sin concesiones.</small>
+      <div class="footer-bottom">
+        <small>© 2024 Assertive Labs. Confianza operativa sin concesiones.</small>
+      </div>
     </footer>
+
+    <script>
+      const menuToggle = document.querySelector('.menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded',
+          menuToggle.classList.contains('active'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+          menuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    </script>
   </body>
 </html>
